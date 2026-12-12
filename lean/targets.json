@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-090805-9AA0-ChoiTraceCriterionForMatchedFiniteInstruments",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F_a$ be the completely positive map with Kraus operators $V_a^{\\dagger}K_{a,m}U$, and define $F'_b$ from $(V'_b)^{\\dagger}K'_{b,n}U'$ in the same way. Write $\\operatorname{Choi}(F)$ for the canonical unnormalized Choi matrix with the output index first. Is the joint test\n$$\\operatorname{Choi}(F_a)=\\operatorname{Choi}(F'_{e(a)})\\quad\\text{for every }a,\\qquad\n\\sum_a\\operatorname{Tr}(\\operatorname{Choi}(F_a))=|A|$$\nequivalent to the existence of a normalized logical instrument $L$ from $A$ to $B$ and a bijection $f$ from the left records to its records with the following actual branch equations for every left record $a$ and every complex matrix $X$ on $A$?\n$$\n\\begin{aligned}\nJ_a(UXU^{\\dagger})&=V_aL_{f(a)}(X)V_a^{\\dagger},\\\\\nJ'_{e(a)}(U'X(U')^{\\dagger})&=V'_{e(a)}L_{f(a)}(X)(V'_{e(a)})^{\\dagger}.\n\\end{aligned}\n$$\nHere a subscript denotes the completely positive branch map of the indicated instrument. Require also that any normalized witness with its own record bijection satisfying the left equations alone has the same aligned logical branch maps on all complex input matrices.",
+          "title": "Choi matrix and trace criterion for a common normalized finite instrument",
+          "value": "The criterion determines when matched ambient instruments preserve the same logical output on every record and jointly give a normalized logical instrument."
+        },
+        "zh": {
+          "statement": "设 $F_a$ 为由 Kraus 算子 $V_a^{\\dagger}K_{a,m}U$ 给出的完全正映射，并用 $(V'_b)^{\\dagger}K'_{b,n}U'$ 同样定义 $F'_b$。以 $\\operatorname{Choi}(F)$ 表示输出指标在前的标准未归一化 Choi 矩阵。下列两项检验同时成立\n$$\\operatorname{Choi}(F_a)=\\operatorname{Choi}(F'_{e(a)})\\quad\\text{对每个 }a,\\qquad\n\\sum_a\\operatorname{Tr}(\\operatorname{Choi}(F_a))=|A|,$$\n是否等价于存在从 $A$ 到 $B$ 的归一化逻辑仪器 $L$，以及从左侧记录集到其记录集的双射 $f$，使得对每个左侧记录 $a$ 和 $A$ 上的每个复矩阵 $X$ 都有下列等式？\n$$\n\\begin{aligned}\nJ_a(UXU^{\\dagger})&=V_aL_{f(a)}(X)V_a^{\\dagger},\\\\\nJ'_{e(a)}(U'X(U')^{\\dagger})&=V'_{e(a)}L_{f(a)}(X)(V'_{e(a)})^{\\dagger}\n\\end{aligned}\n$$\n下标表示相应仪器的完全正分支映射。还要求任何仅满足左侧等式的归一化见证仪器，按其自身的记录双射对齐后，在所有复输入矩阵上都给出相同的逻辑分支映射。",
+          "title": "有限量子仪器具有共同归一化限制的 Choi 矩阵与迹判据",
+          "value": "这一判据判断两个已对齐的环境仪器何时在每个记录上保留同一逻辑输出，并共同给出归一化逻辑仪器。"
+        }
+      },
+      "source": {
+        "authors": [
+          "loning"
+        ],
+        "locator": "Trureturing issue 43628, opening problem and the first two verification items",
+        "path": "README.md",
+        "prior_credit": "Trureturing later proved the criterion, zero output leakage and uniqueness of the aligned logical branch maps in its common normalized compression development. The Blueprint records the proof and credits John Watrous for background.",
+        "revision": "e5f26779c9171d57684b30e23680c71db103b600",
+        "sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200"
+      },
+      "state": "preparing",
+      "target_digest": "f7cfeb4f03721398dfcfaf8c6112080dd1ecf0f1b1bc0c5840a687f96e0d71aa"
+    }
+  }
 }
