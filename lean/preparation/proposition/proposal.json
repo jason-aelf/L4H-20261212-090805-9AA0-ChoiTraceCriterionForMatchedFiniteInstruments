@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $I,O,I',O',A,B$ be finite types. The two ambient instruments $J,J'$ have complex Kraus operators $K_{a,m}$ and $K'_{b,n}$ from their respective inputs to their outputs. The visible records and hidden Kraus labels are finite. Each instrument satisfies $\\sum_{a,m}K_{a,m}^{\\dagger}K_{a,m}=\\mathbf{1}_I$ or the corresponding primed identity. The ambient dimensions and hidden label counts may differ.",
+      "id": "finite-normalized-instruments",
+      "lean_fragment": "structure MatchedFiniteKrausInstrument (I O : Type*) [Fintype I] [DecidableEq I] [Fintype O] where\n  outcomes : ℕ\n  hidden : ℕ\n  kraus : Fin outcomes → Fin hidden → Matrix O I ℂ\n  normalized : (∑ a, ∑ m, (kraus a m)ᴴ * kraus a m) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Fix a bijection $e$ between the complete visible record sets, input isometries $U\\colon\\mathbb{C}^A\\to\\mathbb{C}^I$ and $U'\\colon\\mathbb{C}^A\\to\\mathbb{C}^{I'}$, and for every visible record the output isometries $V_a\\colon\\mathbb{C}^B\\to\\mathbb{C}^O$ and $V'_b\\colon\\mathbb{C}^B\\to\\mathbb{C}^{O'}$. The sets $A,B$ index the common logical input and output.",
+      "id": "complete-match-and-isometries",
+      "lean_fragment": "    (J : MatchedFiniteKrausInstrument I O) (U : Matrix I A ℂ)\n    (V : Fin J.outcomes → Matrix O B ℂ)\n    (J' : MatchedFiniteKrausInstrument I' O') (U' : Matrix I' A ℂ)\n    (V' : Fin J'.outcomes → Matrix O' B ℂ)\n    (e : Fin J.outcomes ≃ Fin J'.outcomes),\n    Uᴴ * U = 1 →\n    (∀ a, (V a)ᴴ * V a = 1) →\n    U'ᴴ * U' = 1 →\n    (∀ b, (V' b)ᴴ * V' b = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F_a$ be the completely positive map with Kraus operators $V_a^{\\dagger}K_{a,m}U$, and define $F'_b$ from $(V'_b)^{\\dagger}K'_{b,n}U'$ in the same way.",
+      "id": "compressed-kraus-branches",
+      "lean_fragment": "    let C := fun a m => (V a)ᴴ * J.kraus a m * U\n    let C' := fun b m => (V' b)ᴴ * J'.kraus b m * U'",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{Choi}(F)$ for the canonical unnormalized Choi matrix with the output index first.",
+      "id": "canonical-choi-matrix",
+      "lean_fragment": "def matchedFiniteChoi {A B H : Type*} [Fintype H]\n    (K : H → Matrix B A ℂ) : Matrix (B × A) (B × A) ℂ :=\n  ∑ m, Matrix.vecMulVec (fun p : B × A => K m p.1 p.2)\n    (fun q : B × A => star (K m q.1 q.2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{Choi}(F_a)=\\operatorname{Choi}(F'_{e(a)})\\quad\\text{for every }a,\\qquad\n\\sum_a\\operatorname{Tr}(\\operatorname{Choi}(F_a))=|A|$$",
+      "id": "joint-choi-and-trace-tests",
+      "lean_fragment": "    ((∀ a, matchedFiniteChoi (C a) = matchedFiniteChoi (C' (e a))) ∧\n      (∑ a, (matchedFiniteChoi (C a)).trace) = (Fintype.card A : ℂ)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "equivalent to the existence of a normalized logical instrument $L$ from $A$ to $B$ and a bijection $f$ from the left records to its records with the following actual branch equations for every left record $a$ and every complex matrix $X$ on $A$?\n$$\n\\begin{aligned}\nJ_a(UXU^{\\dagger})&=V_aL_{f(a)}(X)V_a^{\\dagger},\\\\\nJ'_{e(a)}(U'X(U')^{\\dagger})&=V'_{e(a)}L_{f(a)}(X)(V'_{e(a)})^{\\dagger}.\n\\end{aligned}\n$$",
+      "id": "common-witness-and-actual-branches",
+      "lean_fragment": "    ∃ (L : MatchedFiniteKrausInstrument A B) (f : Fin J.outcomes ≃ Fin L.outcomes),\n      (∀ a (X : Matrix A A ℂ),\n        matchedFiniteBranch (J.kraus a) (U * X * Uᴴ) =\n          V a * matchedFiniteBranch (L.kraus (f a)) X * (V a)ᴴ ∧\n        matchedFiniteBranch (J'.kraus (e a)) (U' * X * U'ᴴ) =\n          V' (e a) * matchedFiniteBranch (L.kraus (f a)) X * (V' (e a))ᴴ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here a subscript denotes the completely positive branch map of the indicated instrument. Require also that any normalized witness with its own record bijection satisfying the left equations alone has the same aligned logical branch maps on all complex input matrices.",
+      "id": "uniqueness-of-aligned-maps",
+      "lean_fragment": "      (∀ (L' : MatchedFiniteKrausInstrument A B) (f' : Fin J.outcomes ≃ Fin L'.outcomes),\n        (∀ a (X : Matrix A A ℂ), matchedFiniteBranch (J.kraus a) (U * X * Uᴴ) =\n          V a * matchedFiniteBranch (L'.kraus (f' a)) X * (V a)ᴴ) →\n        ∀ a (X : Matrix A A ℂ),\n          matchedFiniteBranch (L'.kraus (f' a)) X = matchedFiniteBranch (L.kraus (f a)) X)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e5f26779c9171d57684b30e23680c71db103b600",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement compares the canonical compressed Choi matrices and the complete sum of their traces with the existence of a shared normalized instrument. It also specifies uniqueness of the aligned logical branch maps on every complex input matrix.",
+      "credit": "loning posed this criterion in Trureturing issue 43628 in December 2026. The Trureturing development supplies the formal proof. Its Blueprint acknowledges John Watrous for background.",
+      "motivation": "Matched finite measurement instruments can give identical probabilities while retaining different logical outputs. The criterion tests whether their actual outputs on every matched record agree through the chosen logical frames and form one normalized instrument.",
+      "statement": "Let $F_a$ be the completely positive map with Kraus operators $V_a^{\\dagger}K_{a,m}U$, and define $F'_b$ from $(V'_b)^{\\dagger}K'_{b,n}U'$ in the same way. Write $\\operatorname{Choi}(F)$ for the canonical unnormalized Choi matrix with the output index first. Is the joint test\n$$\\operatorname{Choi}(F_a)=\\operatorname{Choi}(F'_{e(a)})\\quad\\text{for every }a,\\qquad\n\\sum_a\\operatorname{Tr}(\\operatorname{Choi}(F_a))=|A|$$\nequivalent to the existence of a normalized logical instrument $L$ from $A$ to $B$ and a bijection $f$ from the left records to its records with the following actual branch equations for every left record $a$ and every complex matrix $X$ on $A$?\n$$\n\\begin{aligned}\nJ_a(UXU^{\\dagger})&=V_aL_{f(a)}(X)V_a^{\\dagger},\\\\\nJ'_{e(a)}(U'X(U')^{\\dagger})&=V'_{e(a)}L_{f(a)}(X)(V'_{e(a)})^{\\dagger}.\n\\end{aligned}\n$$\nHere a subscript denotes the completely positive branch map of the indicated instrument. Require also that any normalized witness with its own record bijection satisfying the left equations alone has the same aligned logical branch maps on all complex input matrices.",
+      "title": "Choi matrix and trace criterion for a common normalized finite instrument"
+    },
+    "zh": {
+      "contribution": "形式化将逐记录的压缩 Choi 矩阵相等及完整总迹条件，与共同归一化逻辑仪器的存在性写成等价命题。对齐后的逻辑分支映射在所有复输入矩阵上唯一。",
+      "credit": "loning 于二〇二六年十二月在 Trureturing 第四万三千六百二十八号议题提出这一判据。Trureturing 开发文件给出形式化证明，Blueprint 注明 John Watrous 提供背景文献。",
+      "motivation": "两个有限量子仪器即使在匹配记录上给出相同概率，保留的逻辑输出也可能不同。这个判据检验实际输出能否在每个匹配记录上经由指定的逻辑嵌入对齐，并组成一个归一化仪器。",
+      "statement": "设 $F_a$ 为由 Kraus 算子 $V_a^{\\dagger}K_{a,m}U$ 给出的完全正映射，并用 $(V'_b)^{\\dagger}K'_{b,n}U'$ 同样定义 $F'_b$。以 $\\operatorname{Choi}(F)$ 表示输出指标在前的标准未归一化 Choi 矩阵。下列两项检验同时成立\n$$\\operatorname{Choi}(F_a)=\\operatorname{Choi}(F'_{e(a)})\\quad\\text{对每个 }a,\\qquad\n\\sum_a\\operatorname{Tr}(\\operatorname{Choi}(F_a))=|A|,$$\n是否等价于存在从 $A$ 到 $B$ 的归一化逻辑仪器 $L$，以及从左侧记录集到其记录集的双射 $f$，使得对每个左侧记录 $a$ 和 $A$ 上的每个复矩阵 $X$ 都有下列等式？\n$$\n\\begin{aligned}\nJ_a(UXU^{\\dagger})&=V_aL_{f(a)}(X)V_a^{\\dagger},\\\\\nJ'_{e(a)}(U'X(U')^{\\dagger})&=V'_{e(a)}L_{f(a)}(X)(V'_{e(a)})^{\\dagger}\n\\end{aligned}\n$$\n下标表示相应仪器的完全正分支映射。还要求任何仅满足左侧等式的归一化见证仪器，按其自身的记录双射对齐后，在所有复输入矩阵上都给出相同的逻辑分支映射。",
+      "title": "有限量子仪器具有共同归一化限制的 Choi 矩阵与迹判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-090805-9AA0-ChoiTraceCriterionForMatchedFiniteInstruments",
+  "review_scope": {
+    "boundary_cases": "The matrix and finite sum definitions cover empty finite types. With positive logical input dimension, an empty record sum cannot attain the trace condition or normalize a witness.",
+    "correspondence": {
+      "conclusion": "Matched compressed Choi equality and the complete left trace test are equivalent to existence of a common normalized instrument with both actual branch equations and left-determined uniqueness.",
+      "correspondence": "The witness has its own outcome bijection. Both actual branch equations use the same logical branch. Equality on all complex input matrices expresses equality of the competing aligned completely positive maps.",
+      "definitions": "The local instrument stores finite Kraus families and their completeness equation. The branch sums Kraus conjugations. The Choi matrix sums conjugated outer products in output-first order.",
+      "hypotheses": "Both ambient instruments are normalized on their respective complete records and hidden labels. A bijection aligns the records and both input and all prescribed output maps are isometries.",
+      "reviewer": "site-review-a3fdQ2QHhyB6yoJcfGCDQ8_NTJiLCrNXdlIMNnawdRw",
+      "scope": "The criterion uses complete record sets and specified isometric frames. The selected-subfamily remark concerns a different premise. Realized cuts and path instruments supply data for a chapter application.",
+      "source_statement": "The opening problem and first two verification items in the issue by loning ask for the complete-record criterion, both directions, zero output leakage, and uniqueness of the aligned branch maps."
+    },
+    "dependencies": "The frozen target uses Mathlib matrices, finite sums, conjugate transpose and trace. The separate proof cites the fixed Trureturing theorem and uses linear map extensionality for the corresponding uniqueness conclusion.",
+    "domains": "Finite ordinal types enumerate the visible and hidden labels independently for the two charts. The six ambient and logical index types have independent sizes. Finite index types can be lifted along equivalences into a common Lean universe.",
+    "nonvacuity": "Take identical one-dimensional instruments with a single record and a single identity Kraus matrix. Identity embeddings and record matches satisfy the premises and yield a normalized witness with positive total trace.",
+    "preparer": "site-publication-e5f26779c9171d57684b30e23680c71db103b600",
+    "reviewer": "site-review-a3fdQ2QHhyB6yoJcfGCDQ8_NTJiLCrNXdlIMNnawdRw",
+    "source_sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200",
+    "target_digest": "f7cfeb4f03721398dfcfaf8c6112080dd1ecf0f1b1bc0c5840a687f96e0d71aa"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "loning"
+    ],
+    "locator": "Trureturing issue 43628, opening problem and the first two verification items",
+    "path": "README.md",
+    "prior_credit": "Trureturing later proved the criterion, zero output leakage and uniqueness of the aligned logical branch maps in its common normalized compression development. The Blueprint records the proof and credits John Watrous for background.",
+    "revision": "e5f26779c9171d57684b30e23680c71db103b600",
+    "sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200"
+  },
+  "source_digest": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200",
+  "sources": {
+    "README.md": {
+      "sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Matrix\n\nstructure MatchedFiniteKrausInstrument (I O : Type*) [Fintype I] [DecidableEq I] [Fintype O] where\n  outcomes : ℕ\n  hidden : ℕ\n  kraus : Fin outcomes → Fin hidden → Matrix O I ℂ\n  normalized : (∑ a, ∑ m, (kraus a m)ᴴ * kraus a m) = 1\n\ndef matchedFiniteBranch {I O H : Type*} [Fintype I] [Fintype H]\n    (K : H → Matrix O I ℂ) (X : Matrix I I ℂ) : Matrix O O ℂ :=\n  ∑ m, K m * X * (K m)ᴴ\n\ndef matchedFiniteChoi {A B H : Type*} [Fintype H]\n    (K : H → Matrix B A ℂ) : Matrix (B × A) (B × A) ℂ :=\n  ∑ m, Matrix.vecMulVec (fun p : B × A => K m p.1 p.2)\n    (fun q : B × A => star (K m q.1 q.2))\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ {I O A B I' O' : Type u}\n    [Fintype I] [Fintype O] [Fintype A] [Fintype B] [Fintype I'] [Fintype O']\n    [DecidableEq I] [DecidableEq A] [DecidableEq I'] [DecidableEq B]\n    (J : MatchedFiniteKrausInstrument I O) (U : Matrix I A ℂ)\n    (V : Fin J.outcomes → Matrix O B ℂ)\n    (J' : MatchedFiniteKrausInstrument I' O') (U' : Matrix I' A ℂ)\n    (V' : Fin J'.outcomes → Matrix O' B ℂ)\n    (e : Fin J.outcomes ≃ Fin J'.outcomes),\n    Uᴴ * U = 1 →\n    (∀ a, (V a)ᴴ * V a = 1) →\n    U'ᴴ * U' = 1 →\n    (∀ b, (V' b)ᴴ * V' b = 1) →\n    let C := fun a m => (V a)ᴴ * J.kraus a m * U\n    let C' := fun b m => (V' b)ᴴ * J'.kraus b m * U'\n    ((∀ a, matchedFiniteChoi (C a) = matchedFiniteChoi (C' (e a))) ∧\n      (∑ a, (matchedFiniteChoi (C a)).trace) = (Fintype.card A : ℂ)) ↔\n    ∃ (L : MatchedFiniteKrausInstrument A B) (f : Fin J.outcomes ≃ Fin L.outcomes),\n      (∀ a (X : Matrix A A ℂ),\n        matchedFiniteBranch (J.kraus a) (U * X * Uᴴ) =\n          V a * matchedFiniteBranch (L.kraus (f a)) X * (V a)ᴴ ∧\n        matchedFiniteBranch (J'.kraus (e a)) (U' * X * U'ᴴ) =\n          V' (e a) * matchedFiniteBranch (L.kraus (f a)) X * (V' (e a))ᴴ) ∧\n      (∀ (L' : MatchedFiniteKrausInstrument A B) (f' : Fin J.outcomes ≃ Fin L'.outcomes),\n        (∀ a (X : Matrix A A ℂ), matchedFiniteBranch (J.kraus a) (U * X * Uᴴ) =\n          V a * matchedFiniteBranch (L'.kraus (f' a)) X * (V a)ᴴ) →\n        ∀ a (X : Matrix A A ℂ),\n          matchedFiniteBranch (L'.kraus (f' a)) X = matchedFiniteBranch (L.kraus (f a)) X)\n",
+    "state": "preparing",
+    "target_digest": "f7cfeb4f03721398dfcfaf8c6112080dd1ecf0f1b1bc0c5840a687f96e0d71aa"
+  },
+  "target_id": "proposition"
+}
