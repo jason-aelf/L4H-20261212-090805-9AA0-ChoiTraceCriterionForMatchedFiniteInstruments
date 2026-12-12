@@ -24,6 +24,30 @@
           "value": "这一判据判断两个已对齐的环境仪器何时在每个记录上保留同一逻辑输出，并共同给出归一化逻辑仪器。"
         }
       },
+      "review": {
+        "boundary_cases": "The matrix and finite sum definitions cover empty finite types. With positive logical input dimension, an empty record sum cannot attain the trace condition or normalize a witness.",
+        "correspondence": {
+          "conclusion": "Matched compressed Choi equality and the complete left trace test are equivalent to existence of a common normalized instrument with both actual branch equations and left-determined uniqueness.",
+          "correspondence": "The witness has its own outcome bijection. Both actual branch equations use the same logical branch. Equality on all complex input matrices expresses equality of the competing aligned completely positive maps.",
+          "definitions": "The local instrument stores finite Kraus families and their completeness equation. The branch sums Kraus conjugations. The Choi matrix sums conjugated outer products in output-first order.",
+          "hypotheses": "Both ambient instruments are normalized on their respective complete records and hidden labels. A bijection aligns the records and both input and all prescribed output maps are isometries.",
+          "reviewer": "site-review-a3fdQ2QHhyB6yoJcfGCDQ8_NTJiLCrNXdlIMNnawdRw",
+          "scope": "The criterion uses complete record sets and specified isometric frames. The selected-subfamily remark concerns a different premise. Realized cuts and path instruments supply data for a chapter application.",
+          "source_statement": "The opening problem and first two verification items in the issue by loning ask for the complete-record criterion, both directions, zero output leakage, and uniqueness of the aligned branch maps."
+        },
+        "dependencies": "The frozen target uses Mathlib matrices, finite sums, conjugate transpose and trace. The separate proof cites the fixed Trureturing theorem and uses linear map extensionality for the corresponding uniqueness conclusion.",
+        "domains": "Finite ordinal types enumerate the visible and hidden labels independently for the two charts. The six ambient and logical index types have independent sizes. Finite index types can be lifted along equivalences into a common Lean universe.",
+        "evidence": {
+          "audit_sha256": "577badbe2aac3c2efa741eff2e241f340c43f7c4f9ff446cd20773d1dd13cab6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d46c9ab0e0d80791e67a5a223badff081d2d5b120c693534bfb2f1cb84ff5350"
+        },
+        "nonvacuity": "Take identical one-dimensional instruments with a single record and a single identity Kraus matrix. Identity embeddings and record matches satisfy the premises and yield a normalized witness with positive total trace.",
+        "preparer": "site-publication-e5f26779c9171d57684b30e23680c71db103b600",
+        "reviewer": "site-review-a3fdQ2QHhyB6yoJcfGCDQ8_NTJiLCrNXdlIMNnawdRw",
+        "source_sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200",
+        "target_digest": "f7cfeb4f03721398dfcfaf8c6112080dd1ecf0f1b1bc0c5840a687f96e0d71aa"
+      },
       "source": {
         "authors": [
           "loning"
@@ -34,7 +58,7 @@
         "revision": "e5f26779c9171d57684b30e23680c71db103b600",
         "sha256": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7cfeb4f03721398dfcfaf8c6112080dd1ecf0f1b1bc0c5840a687f96e0d71aa"
     }
   }

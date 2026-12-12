@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero hidden labels give an empty sum. Zero padding represents finite families with differing numbers of nonzero Kraus operators across records.",
+      "clause": "finite-normalized-instruments",
+      "conclusion": "Both ambient instruments and the logical witness carry the completeness condition at their respective input spaces.",
+      "definitions": "A Kraus matrix has output rows and input columns. The instrument structure assigns one to each visible record and hidden label.",
+      "dependencies": "Mathlib supplies finite sums and matrix identity. Finite ordinals enumerate the finite labels independently on each side.",
+      "hypotheses": "Summing the adjoint-times-Kraus products over both labels gives the identity separately in each ambient input space.",
+      "nonvacuity": "One identity Kraus matrix is normalized in positive input dimension and supplies an admissible ambient instrument.",
+      "quantifiers": "The six finite ambient and logical types and both instruments are universally quantified. Each instrument has its own finite recorded and hidden label counts.",
+      "scope_and_credit": "The opening issue and the first verification item specify separate normalized finite instruments with arbitrary finite hidden label sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-sized domains are permitted. An empty record set leaves the corresponding universal output isometry condition vacuous.",
+      "clause": "complete-match-and-isometries",
+      "conclusion": "The two charts share the logical input and output types while their respective ambient types can differ.",
+      "definitions": "The equivalence goes from the left record set to the right. An isometry is encoded by its adjoint times itself equaling the identity.",
+      "dependencies": "Finite type equivalences implement full record reindexing. The column types of the matrices fix the domains of the isometries.",
+      "hypotheses": "The four equality hypotheses cover both input frames and every prescribed output frame separately.",
+      "nonvacuity": "Identity maps and the identity record equivalence satisfy the hypotheses when a finite instrument is compared with itself.",
+      "quantifiers": "The complete record bijection and the input matrices are fixed parameters. Each output isometry assumption ranges over every record on its own chart.",
+      "scope_and_credit": "The opening paragraph and first verification item specify these frames. Constructing frames for a realized chapter instance is a separate task.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty hidden family gives the zero branch. The matrix operations are typed also for empty logical input or output.",
+      "clause": "compressed-kraus-branches",
+      "conclusion": "Each compressed completely positive map takes logical input matrices to logical output matrices and retains the visible record label.",
+      "definitions": "The output adjoint multiplies the ambient Kraus matrix on the left and the input isometry multiplies on the right. The resulting branch sums Kraus conjugations.",
+      "dependencies": "The local branch definition gives the matrix action of the compressed operators by matrix multiplication and conjugate transpose.",
+      "hypotheses": "The ambient instruments and the specified embeddings determine both compressed Kraus families with their own hidden label counts.",
+      "nonvacuity": "Identity frames leave the identity Kraus operator unchanged in the one-record example.",
+      "quantifiers": "Each compressed family is indexed by every visible record and every hidden label on its own side.",
+      "scope_and_credit": "The issue asks for comparison of compressed Choi matrices. The Blueprint spells out the left compression and its primed counterpart.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty hidden family gives a zero matrix. An empty logical input or output makes the Choi index product empty.",
+      "clause": "canonical-choi-matrix",
+      "conclusion": "This output-first matrix is the Choi matrix of the compressed branch map used in the joint test.",
+      "definitions": "Each summand is a vectorized Kraus outer product with conjugation on the second factor. The output index comes first and the sum is unnormalized.",
+      "dependencies": "The pinned Kraus-to-Choi formula connects the local outer-product definition to the upstream matrix map.",
+      "hypotheses": "The compressed families have complex coefficients and a finite hidden label type on each side.",
+      "nonvacuity": "For the one-dimensional identity Kraus matrix the Choi matrix has a single entry equal to one.",
+      "quantifiers": "For each branch both Choi indices are ordered pairs of a logical output and a logical input index.",
+      "scope_and_credit": "The frozen statement and the Blueprint commentary specify the same canonical unnormalized, output-first convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Choi equality is vacuous over empty records and the trace sum is zero. The logical input cardinality condition still applies.",
+      "clause": "joint-choi-and-trace-tests",
+      "conclusion": "Both directions are encoded by an equivalence between the conjunction and the common normalized witness with actual branches and uniqueness.",
+      "definitions": "The trace is ordinary matrix trace applied to the unnormalized Choi matrix. The cardinality of the logical input is cast to the complex scalar type.",
+      "dependencies": "The fixed proof uses the complete record bijection to transfer the left trace equality to the right.",
+      "hypotheses": "The two tests are a conjunction subject to the same complete-record alignment, ambient normalization, and isometry premises.",
+      "nonvacuity": "A pair of identical one-record identity instruments has matching Choi matrices and the total trace equals the positive input dimension.",
+      "quantifiers": "The Choi comparison ranges over every left record and its uniquely matched right record. The trace sum uses all left records.",
+      "scope_and_credit": "The opening proposal gives these two tests. Its remark about selected records explicitly indicates a different premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equations apply to rectangular ambient Kraus operators and to the unique matrix on a zero-sized logical input as well as all matrices of positive size.",
+      "clause": "common-witness-and-actual-branches",
+      "conclusion": "Both equations use the same logical branch label. The right ambient branch and its output embedding use the given right match. The equations constrain the full ambient outputs and express zero leakage.",
+      "definitions": "Each ambient branch acts on the input conjugated into that ambient space. The comparison conjugates the logical branch output by the prescribed output embedding.",
+      "dependencies": "The fixed proof establishes vanishing residual Kraus operators and uses Choi injectivity. Its converse derives the trace condition from the normalized witness.",
+      "hypotheses": "The forward implication receives both tests. The converse receives a normalized instrument with the two actual equations.",
+      "nonvacuity": "With one identity Kraus matrix and identity frames on each side the same one-record logical instrument supplies both equations.",
+      "quantifiers": "One normalized logical instrument and one record bijection jointly witness two branch equations for every left record and every complex logical input matrix.",
+      "scope_and_credit": "This covers the two directions in the opening issue and the zero-output-leakage requirement in the second verification item.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Competing instruments can have different hidden counts. At an empty record set the comparison is quantified over no records.",
+      "clause": "uniqueness-of-aligned-maps",
+      "conclusion": "The alternative branch map equals the chosen witness branch map on every matrix. Different Kraus presentations of the same maps remain possible.",
+      "definitions": "Each logical branch is evaluated at the label given by its own bijection. Pointwise equality expresses equality of the aligned completely positive maps.",
+      "dependencies": "The fixed proof compresses the left equation by the output adjoint to identify the branch. Linear map extensionality connects that identification to pointwise equality.",
+      "hypotheses": "The alternative is normalized and satisfies the left actual branch equations. These equations are sufficient for comparison.",
+      "nonvacuity": "The chosen witness meets the left equations. The single-record identity example supplies a nonempty record set on which equality can be evaluated.",
+      "quantifiers": "Every alternative normalized instrument and its own record bijection are quantified. Given its full collection of left equations, each aligned branch is compared on every complex input.",
+      "scope_and_credit": "The issue asks for uniqueness of actual logical maps. The Blueprint and the fixed Lean theorem specify uniqueness after record alignment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d46c9ab0e0d80791e67a5a223badff081d2d5b120c693534bfb2f1cb84ff5350",
+  "repository": "lean4human/L4H-20261212-090805-9AA0-ChoiTraceCriterionForMatchedFiniteInstruments",
+  "reviewer_operation": "site-review-a3fdQ2QHhyB6yoJcfGCDQ8_NTJiLCrNXdlIMNnawdRw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The opening problem and first two verification items of the fixed issue cover ambient completeness, complete record matching, prescribed frames, both Choi tests, the common normalized witness, zero output leakage, the converse, and uniqueness on aligned logical maps. The actual branch equalities constrain the whole ambient output, and the pinned proof establishes residual Kraus vanishing. The selected-subfamily remark signals a different premise. The third checklist item concerns registration and is documented with the proof citation.",
+  "source_digest": "02fcc03435b2c9d497ccb25207bead1fbe933945c2e83ce26460cf785f723200",
+  "target_id": "proposition"
+}
